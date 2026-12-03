@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quotesapp-deployment
+  namespace: my-ns
+  labels:
+    app: quotesapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: quotesapp
+  template:
+    metadata:
+      name: quotesapp-pod
+      namespace: my-ns
+      labels:
+        app: quotesapp
+    spec:
+      containers:
+      - name: javaapp
+        image: rachitthakur/multi-javaapp
+        ports:
+        - containerPort: 8000
+
+
